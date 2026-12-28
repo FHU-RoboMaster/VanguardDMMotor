@@ -4,7 +4,7 @@
 /* === MODULE MANIFEST V2 ===
 module_description: 达妙 DM 电机 CAN 驱动（支持自定义 MIT 量程与在线超时检测）/ Damiao DM motor CAN driver with configurable MIT ranges and online timeout tracking
 depends:
-- QDU-Robomaster/Motor@same-or-dev
+- FHU-RoboMaster/Motor@same-or-dev
 === END MANIFEST === */
 // clang-format on
 

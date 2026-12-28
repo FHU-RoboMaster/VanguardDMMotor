@@ -2,9 +2,9 @@
 
 ## 1. 模块作用 / Purpose
 
-`VanguardDMMotor` 是面向达妙（Damiao）系列 CAN 电机（DM4310 / DM6006 / DM6220）的 XRobot 驱动模块，实现 `QDU-Robomaster/Motor` 抽象接口。相比仅固定量程的通用驱动，该模块允许在实例配置中分别指定 MIT 位置/速度/力矩/刚度/阻尼量程（默认 `±π / ±10 / ±10`），并在 CAN 接收回调中记录时间戳以提供显式在线超时检测与 >90 ℃ 过温失能保护。
+`VanguardDMMotor` 是面向达妙（Damiao）系列 CAN 电机（DM4310 / DM6006 / DM6220）的 XRobot 驱动模块，实现 `FHU-RoboMaster/Motor` 抽象接口。相比仅固定量程的通用驱动，该模块允许在实例配置中分别指定 MIT 位置/速度/力矩/刚度/阻尼量程（默认 `±π / ±10 / ±10`），并在 CAN 接收回调中记录时间戳以提供显式在线超时检测与 >90 ℃ 过温失能保护。
 
-`VanguardDMMotor` is an XRobot CAN driver module for Damiao (DM) motors (DM4310, DM6006, and DM6220) implementing the `QDU-Robomaster/Motor` interface. It supports per-instance configurable MIT scaling bounds (defaulting to `±π / ±10 / ±10`), ISR-timestamped lock-free snapshot feedback, explicit online timeout reporting (`NO_RESPONSE`), and over-temperature (>90 °C) disable enforcement.
+`VanguardDMMotor` is an XRobot CAN driver module for Damiao (DM) motors (DM4310, DM6006, and DM6220) implementing the `FHU-RoboMaster/Motor` interface. It supports per-instance configurable MIT scaling bounds (defaulting to `±π / ±10 / ±10`), ISR-timestamped lock-free snapshot feedback, explicit online timeout reporting (`NO_RESPONSE`), and over-temperature (>90 °C) disable enforcement.
 
 ## 2. 构造接口 / Constructor
 
@@ -42,7 +42,7 @@ VanguardDMMotor(LibXR::CAN& can_bus,
 
 ```yaml
 modules:
-  - module: SCNU-Vanguard/VanguardDMMotor
+  - module: FHU-RoboMaster/VanguardDMMotor
     id: motor_yaw
     args:
       - can_bus: can1
@@ -60,5 +60,5 @@ modules:
 
 ## 5. 依赖与硬件 / Dependencies and Hardware
 
-- **模块依赖 / Module dependencies**：`QDU-Robomaster/Motor@same-or-dev`、`LibXR`。
-- **BSP 硬件要求 / BSP requirements**：配置为 1 Mbps 标准帧的 `LibXR::CAN` 外设（例如 MC02 的 `can1` / `can2`），需在 `Modules/sources.yaml` 中接入 `https://scnu-vanguard.github.io/vanguard-modules/index.yaml`。
+- **模块依赖 / Module dependencies**：`FHU-RoboMaster/Motor@same-or-dev`、`LibXR`。
+- **BSP 硬件要求 / BSP requirements**：配置为 1 Mbps 标准帧的 `LibXR::CAN` 外设（例如 MC02 的 `can1` / `can2`），需在 `Modules/sources.yaml` 中接入 `https://raw.githubusercontent.com/FHU-RoboMaster/fhu-modules/main/index.yaml`。
