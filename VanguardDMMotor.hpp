@@ -142,6 +142,7 @@ class VanguardDMMotor : public Motor
     if (feedback_frame_.LoadLatest(timed))
     {
       Decode(timed.pack);
+      feedback_.rx_us = timed.rx_us;
       has_feedback_ = true;
       last_online_time_ = timed.rx_us;
       const auto now = LibXR::Timebase::GetMicroseconds();
@@ -447,7 +448,7 @@ class VanguardDMMotor : public Motor
                          const LibXR::CAN::ClassicPack& pack)
   {
     UNUSED(in_isr);
-    if (pack.dlc < 8U)
+    if (pack.dlc != 8U)
     {
       return;
     }

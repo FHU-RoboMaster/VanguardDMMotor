@@ -6,6 +6,10 @@
 
 `VanguardDMMotor` is an XRobot CAN driver module for Damiao (DM) motors (DM4310, DM6006, and DM6220) implementing the `FHU-RoboMaster/Motor` interface. It supports per-instance configurable MIT scaling bounds (defaulting to `±π / ±10 / ±10`), ISR-timestamped lock-free snapshot feedback, explicit online timeout reporting (`NO_RESPONSE`), and over-temperature (>90 °C) disable enforcement.
 
+接收回调只保存长度为 8 字节的反馈帧。其他长度的帧会被忽略，不会刷新在线计时。`Update()` 解码新帧时将接收时刻写入 `Motor::Feedback::rx_us`（微秒），读取缓存时保留上次接收时刻。
+
+The receive callback accepts only eight-byte feedback frames. Other lengths are ignored and do not refresh the online timer. When `Update()` decodes a new frame, it stores the receive time in microseconds in `Motor::Feedback::rx_us`. Cached reads preserve that timestamp.
+
 ## 2. 构造接口 / Constructor
 
 ```cpp
